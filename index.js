@@ -1,4 +1,4 @@
-/* Motor Town Vortex 2.0.2 — modules regroupes, sources non minifiees. */
+/* Motor Town Vortex 2.0.4 — modules regroupes, sources non minifiees. */
 'use strict';
 const __mtModules = {
 "lib/archive.js": function(module, exports, require, __dirname) {
@@ -228,7 +228,7 @@ function planArchive(files, options = {}) {
     runtimeDll && 'UE4SS', requiresUE4SS && 'Scripts UE4SS', hasLogicMods && 'LogicMods', reshade && 'ReShade'].filter(Boolean);
   if (!components.length) components.push('Win64');
   const attributes = {
-    mtInstallerVersion: '2.0.2', mtComponents: components, mtRequiresUE4SS: requiresUE4SS,
+    mtInstallerVersion: '2.0.4', mtComponents: components, mtRequiresUE4SS: requiresUE4SS,
     mtIncludesUE4SS: !!runtimeDll, mtUE4SSLayout: requiresUE4SS || runtimeDll ? layout : null,
     mtLogicMods: hasLogicMods, mtLuaModNames: [...luaNames], mtPakFiles: pakFiles,
     mtIgnoredFiles: ignored,
@@ -353,7 +353,7 @@ async function diagnostics(api) {
   const state = api.getState();
   const game = discovery(api);
   const warnings = [];
-  const lines = ['Motor Town — extension Vortex 2.0.2'];
+  const lines = ['Motor Town — extension Vortex 2.0.4'];
   if (!game?.path) return { lines, warnings: ['L’installation de Motor Town n’a pas encore été sélectionnée dans Vortex.'] };
   if (!await exists(diskPath(game.path, EXE))) warnings.push('L’exécutable du jeu est introuvable dans le dossier sélectionné.');
   const build = await steamBuild(game.path);
@@ -483,7 +483,7 @@ function main(context) {
       if (id !== GAME_ID) throw new util.ProcessCanceled('Cet installateur est réservé à Motor Town.');
       const root = getRoot();
       const installedLayout = await detectLayout(root);
-      const scriptPlacement = files.some(file => /(^|[\\/])(ue4ss|mods|scripts|dlls)[\\/]|UE4SS\.dll$/i.test(file));
+      const scriptPlacement = files.some(file => /(^|[\\/])(ue4ss|mods|logicmods|scripts|dlls)[\\/]|UE4SS\.dll$/i.test(file));
       if (scriptPlacement && installedLayout === 'both') throw new util.ProcessCanceled('Deux installations UE4SS sont présentes. Corrige ce doublon avant d’installer un script avec cet installateur.');
       if (await exists(diskPath(root, BIN + '\\override.txt'))
           && scriptPlacement) {
